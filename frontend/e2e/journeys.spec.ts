@@ -105,8 +105,8 @@ test.describe("BEI Stock Insight - End-to-End Critical User Journeys (J-01 s.d. 
     // Halaman Forgot Password
     await page.goto("/forgot-password");
     await page.getByLabel(/Alamat Email Terdaftar/i).fill(E2E_TEST_USER.email);
-    await page.getByRole("button", { name: /Kirim Tautan Pemulihan/i }).click();
-    await expect(page.getByText(/Kode Pemulihan Terkirim/i)).toBeVisible();
+    await page.getByRole("button", { name: /Buat Kode Verifikasi/i }).click();
+    await expect(page.getByText(/Kode Verifikasi Siap Digunakan/i)).toBeVisible();
   });
 
   // =========================================================================
