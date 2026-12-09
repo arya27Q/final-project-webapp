@@ -33,14 +33,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: "npm"
-          cache-dependency-path: |
-            backend/package-lock.json
-            frontend/package-lock.json
 
-      - name: Install Backend Dependencies
-        working-directory: ./backend
-        run: npm ci
+      - name: Install Workspace Dependencies
+        run: npm install --include=optional --no-audit --no-fund
 
       - name: Push Prisma Schema & Seed MySQL Database
         working-directory: ./backend
@@ -52,11 +47,9 @@ jobs:
           npm run db:seed
           npm run build
 
-      - name: Install Frontend Dependencies & Playwright Browsers
+      - name: Install Playwright Browsers
         working-directory: ./frontend
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Build Frontend Production Bundle
         working-directory: ./frontend
