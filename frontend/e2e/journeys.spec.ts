@@ -121,7 +121,7 @@ test.describe("BEI Stock Insight - End-to-End Critical User Journeys (J-01 s.d. 
 
     // Klik preset ROE ≥ Median Sektor
     await page.getByRole("button", { name: /ROE ≥ Median Sektor/i }).click();
-    await expect(page.getByText("BBCA").first()).toBeVisible();
+    await expect(page.locator("main").getByText("BBCA").first()).toBeVisible();
 
     // Failure / Empty state: cari kode saham yang tidak terdaftar
     const searchInput = page.getByPlaceholder(/Cari kode emiten/i);
@@ -141,8 +141,8 @@ test.describe("BEI Stock Insight - End-to-End Critical User Journeys (J-01 s.d. 
 
     // Klik preset rivalitas TLKM vs ISAT
     await page.getByRole("button", { name: /TLKM vs ISAT/i }).click();
-    await expect(page.getByText("TLKM").first()).toBeVisible();
-    await expect(page.getByText("ISAT").first()).toBeVisible();
+    await expect(page.locator("main").getByText("TLKM").first()).toBeVisible();
+    await expect(page.locator("main").getByText("ISAT").first()).toBeVisible();
 
     // Pindah ke tab Benchmark Median Sektor
     await page.getByRole("button", { name: /Benchmark Median Sektor/i }).click();
@@ -164,11 +164,8 @@ test.describe("BEI Stock Insight - End-to-End Critical User Journeys (J-01 s.d. 
       })
     );
 
-    await page.goto("/market-map");
-    const aiToggleBtn = page.getByTestId("header-toggle-ai-btn");
-    if ((await aiToggleBtn.getAttribute("aria-expanded")) === "false") {
-      await aiToggleBtn.click();
-    }
+    await page.goto("/market-map", { waitUntil: "networkidle" });
+    await page.getByTestId("stock-tile-BBCA").first().click();
     await expect(page.getByText(/Aspek Positif & Realisasi Kinerja \(Fakta Data\)/i).first()).toBeVisible({
       timeout: 15_000,
     });
