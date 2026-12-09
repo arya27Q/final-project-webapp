@@ -37,16 +37,28 @@ jobs:
       - name: Install Workspace Dependencies
         run: npm install --include=optional --no-audit --no-fund
 
-      - name: Push Prisma Schema & Seed MySQL Database
+      - name: Generate Prisma Client
+        working-directory: ./backend
+        env:
+          DATABASE_URL: "mysql://root:@127.0.0.1:3306/bei_stock_insight"
+        run: npx prisma generate
+
+      - name: Push Prisma Schema
+        working-directory: ./backend
+        env:
+          DATABASE_URL: "mysql://root:@127.0.0.1:3306/bei_stock_insight"
+        run: npx prisma db push --accept-data-loss
+
+      - name: Seed MySQL Database
         working-directory: ./backend
         env:
           DATABASE_URL: "mysql://root:@127.0.0.1:3306/bei_stock_insight"
           JWT_SECRET: "ci_test_jwt_secret_key_2026"
-        run: |
-          npx prisma generate
-          npx prisma db push
-          npm run db:seed
-          npm run build
+        run: npm run db:seed
+
+      - name: Build Backend
+        working-directory: ./backend
+        run: npm run build
 
       - name: Install Playwright Browsers
         working-directory: ./frontend
