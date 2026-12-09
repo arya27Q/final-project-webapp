@@ -165,6 +165,10 @@ test.describe("BEI Stock Insight - End-to-End Critical User Journeys (J-01 s.d. 
     );
 
     await page.goto("/market-map");
+    const aiToggleBtn = page.getByTestId("header-toggle-ai-btn");
+    if ((await aiToggleBtn.getAttribute("aria-expanded")) === "false") {
+      await aiToggleBtn.click();
+    }
     await expect(page.getByText(/Aspek Positif & Realisasi Kinerja \(Fakta Data\)/i).first()).toBeVisible({
       timeout: 15_000,
     });
