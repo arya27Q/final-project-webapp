@@ -33,9 +33,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: "npm"
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
 
-      - name: Install Workspace Dependencies
-        run: npm install --include=optional --no-audit --no-fund
+      - name: Install Backend Dependencies
+        working-directory: ./backend
+        run: npm ci --workspaces=false --include=optional
 
       - name: Generate Prisma Client
         working-directory: ./backend
@@ -60,9 +65,11 @@ jobs:
         working-directory: ./backend
         run: npm run build
 
-      - name: Install Playwright Browsers
+      - name: Install Frontend Dependencies & Playwright Browsers
         working-directory: ./frontend
-        run: npx playwright install --with-deps chromium
+        run: |
+          npm ci --workspaces=false --include=optional
+          npx playwright install --with-deps chromium
 
       - name: Build Frontend Production Bundle
         working-directory: ./frontend
