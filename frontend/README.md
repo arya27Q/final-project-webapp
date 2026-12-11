@@ -3,6 +3,7 @@
 Antarmuka web Next.js App Router untuk platform analisis fundamental saham Bursa Efek Indonesia (BEI / IDX) berbasis AI.
 
 ## Fitur Utama
+
 - **Fundamental Stock Map**: Visualisasi peta saham lintas 9 sektor BEI berbasis metrik fundamental (Revenue Growth, Net Income Growth, ROE, PER).
 - **Smart Fundamental Screener**: Penyaringan 22 emiten Papan Utama berdasarkan preset strategi dan median sektor.
 - **Company Fundamental Profile & Lot Simulator**: Profil bisnis, segmen usaha, kepemilikan saham, dividen, dan simulasi pembelian per 1 lot (100 lembar) menggunakan harga live Yahoo Finance.
@@ -10,6 +11,7 @@ Antarmuka web Next.js App Router untuk platform analisis fundamental saham Bursa
 - **AI Fundamental Explanation & Chat**: Analisis naratif dan tanya jawab kontekstual berbasis Google Gemini dengan pemisahan Fakta Laporan Q3 2024 dan Interpretasi AI.
 
 ## Menjalankan Secara Lokal
+
 ```bash
 npm install
 npm run dev

@@ -98,7 +98,7 @@ async function main() {
 
   for (const sectorDir of sectorDirs) {
     if (!fs.existsSync(sectorDir)) continue;
-    const files = fs.readdirSync(sectorDir).filter((f) => f.endsWith(".ts") && f !== "index.ts" && f !== "types.ts");
+    const files = fs.readdirSync(sectorDir).filter((f: string) => f.endsWith(".ts") && f !== "index.ts" && f !== "types.ts");
     for (const file of files) {
       const filePath = path.join(sectorDir, file);
       let content = fs.readFileSync(filePath, "utf-8");
